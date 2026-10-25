@@ -372,7 +372,7 @@
         home.packages = with pkgs; [
             file
             appimage-run
-            gcr # For Gnome keyRing
+            gcr_4 # For Gnome keyRing
             unzip
             wl-clipboard
             wev
