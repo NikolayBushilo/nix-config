@@ -15,6 +15,7 @@ in
     enable = true;
     xwayland.enable = true;
     systemd.enable = true;
+    configType = "hyprlang";
     # package = null;
     # portalPackage = null;
 
