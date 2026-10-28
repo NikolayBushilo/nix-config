@@ -17,7 +17,7 @@ in
     systemd.enable = true;
     configType = "hyprlang";
     # package = null;
-    # portalPackage = null;
+    portalPackage = null;
 
     settings = {
         general = {
