@@ -134,6 +134,11 @@
             path = ./templates/cpp;
             description = "C++ project with Nix, CMake, Clang and Ninja";
         };
+
+        blank = {
+            path = ./templates/blank;
+            description = "Blank project template";
+        };
     };
 
 #----------------------------------------------------------------
