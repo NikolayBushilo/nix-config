@@ -11,13 +11,13 @@
     # ...
     # });
         # Dirty patch until I get around to fixing it.
-        python3Packages = prev.python3Packages.override {
-            overrides = pyfinal: pyprev: {
-                picosvg = pyprev.picosvg.overridePythonAttrs (_: {
-                    doCheck = false;
-              });
-            };
-        };
+        # python3Packages = prev.python3Packages.override {
+        #     overrides = pyfinal: pyprev: {
+        #         picosvg = pyprev.picosvg.overridePythonAttrs (_: {
+        #             doCheck = false;
+        #       });
+        #     };
+        # };
     };
 
   # When applied, the unstable nixpkgs set (declared in the flake inputs) will
