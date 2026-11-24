@@ -88,7 +88,8 @@
         config = {
             allowUnfree = true;
             permittedInsecurePackages = [
-                "electron-39.8.10"
+                "electron-42.11.18"
+                # "electron-39.8.10"
             ];
         };
     };
