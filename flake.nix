@@ -29,6 +29,12 @@
 #   3. Standalone Home-manager configuration entrypoint.........
 #     3.1. Universal standalone config..........................
 #     3.2. Apple M2 standalone..................................
+#   4. Deploy-rs nodes..........................................
+#     4.1. vm-edge virtual machine..............................
+#     4.2. vm-core virtual machine..............................
+#     4.3. vm-private virtual machine...........................
+#     4.4. vm-public virtual machine............................
+#     4.5. vm-storage virtual machine...........................
 #----------------------------------------------------------------
 
 #----------------------------------------------------------------
@@ -73,6 +79,11 @@
         inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    deploy-rs = {
+        url = "github:serokell/deploy-rs";
+        inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
 
   outputs = {
@@ -83,6 +94,7 @@
     sops-nix,
     nix-colors,
     disko,
+    deploy-rs,
     ...
   } @ inputs: let
     inherit (self) outputs;
@@ -215,5 +227,48 @@
         ];
       };
     };
-  };
+
+#----------------------------------------------------------------
+# 4. Deploy-rs nodes
+#----------------------------------------------------------------
+
+        deploy.nodes = {
+            vm-edge = {
+                hostname = "vm-edge.home.arpa";
+                profiles.system = {
+                    user = "root";
+                    sshUser = "deploy";
+                    path = deploy-rs.lib.x86_64-linux.activate.nixos
+                    self.nixosConfigurations.vm-edge;
+                };
+            };
+            # vm-core = {
+            #     hostname = "vm-core.home.arpa";
+            #     profiles.system = {
+            #         user = "root";
+            #         sshUser = "deploy";
+            #         path = deploy-rs.lib.x86_64-linux.activate.nixos
+            #         self.nixosConfigurations.vm-core;
+            #     };
+            # };
+            vm-private = {
+                hostname = "vm-private.home.arpa";
+                profiles.system = {
+                    user = "root";
+                    sshUser = "deploy";
+                    path = deploy-rs.lib.x86_64-linux.activate.nixos
+                    self.nixosConfigurations.vm-private;
+                };
+            };
+            vm-public = {
+                hostname = "vm-public.home.arpa";
+                profiles.system = {
+                    user = "root";
+                    sshUser = "deploy";
+                    path = deploy-rs.lib.x86_64-linux.activate.nixos
+                    self.nixosConfigurations.public;
+                };
+            };
+        };
+    };
 }

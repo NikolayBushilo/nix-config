@@ -14,11 +14,15 @@
 #   1. Flake Stuff..............................................
 #   2. Host Configuration.......................................
 #     2.1 Sops..................................................
-#     2.3 Networking............................................
-#     2.4 System Packages.......................................
-#     2.5 Services..............................................
-#     2.6 Misc..................................................
+#     2.2 Networking............................................
+#     2.3 System Packages.......................................
+#     2.4 Services..............................................
+#     2.5 Misc..................................................
 #   3. Home-manager Configuration...............................
+#     3.1 Home-manager Packages.................................
+#     3.2 Programs..............................................
+#     3.3 Services..............................................
+#     3.4 Misc..................................................
 #----------------------------------------------------------------
 
 #----------------------------------------------------------------
@@ -63,7 +67,7 @@
         ../../features/gwenview
         ../../features/imv
         ../../features/inkscape
-        #../../features/kitty
+        ../../features/kitty
         ../../features/krita
         ../../features/obsidian
         ../../features/orca-slicer
@@ -89,7 +93,6 @@
             allowUnfree = true;
             permittedInsecurePackages = [
                 "electron-42.11.18"
-                # "electron-39.8.10"
             ];
         };
     };
@@ -125,7 +128,7 @@
 
         hostName = "laptop-fw13";
 
-        firewall.allowedTCPPorts = [ 44444 43939 2302 ];
+        firewall.allowedTCPPorts = [ 44444 ];
     };
 
 # 2.3 System Packages
@@ -143,10 +146,10 @@
     # Gnome Keyring   
     services.gnome.gnome-keyring.enable = true;
 
-    services.getty = {
-        autologinUser = "niko";
-        autologinOnce = true;
-    };
+    # services.getty = {
+    #     autologinUser = "niko";
+    #     autologinOnce = true;
+    # };
 
     # Enable sound with pipewire.
     services.pulseaudio.enable = false;
@@ -177,6 +180,7 @@
                     main = {
                         capslock = "esc";
                         esc = "capslock";
+                        rightalt = "compose";
                     };
                 };
             };
@@ -193,8 +197,8 @@
     ];
 
     # For Mullvad vpn
-    services.resolved.enable = true;
-    services.mullvad-vpn.enable = true;
+    # services.resolved.enable = true;
+    # services.mullvad-vpn.enable = true;
 
     # IOS Specifics
     services.usbmuxd = {
@@ -255,6 +259,8 @@
                     Experimental = true;
                     FasConnectable = true;
                 };
+    # services.resolved.enable = true;
+    # services.mullvad-vpn.enable = true;
                 Policy = {
                     AutoEnable = true;
                 };
@@ -279,101 +285,20 @@
     home-manager.useGlobalPkgs = true;
 
     home-manager.users.niko = {config, ...}: 
-    let
-        c = config.colorScheme.palette;
-    in {
-
-        imports = [ inputs.nix-colors.homeManagerModules.default inputs.nvf.homeManagerModules.nvf ];
-
-        colorScheme = inputs.nix-colors.colorSchemes.solarized-light;
-
-        programs.kitty = {
-            enable = true;
-            # themeFile = "Solarized_Light";
-            settings = {
-                font_family="JetBrains Mono Medium";
-                # font_family="AcPlus ToshibaSat 8x16";
-                font_size=14;
-                window_margin_width=4;
-                shell_integration=true;
+    {
+        imports = [ 
+            inputs.nix-colors.homeManagerModules.default 
+            inputs.nvf.homeModules.nvf 
+        ];
 
 
-                # The basic colors
-                foreground = "#${c.base04}";
-                background = "#${c.base00}";
-                selection_foreground = "#${c.base05}";
-                selection_background = "#${c.base01}";
+# 3.1 Home-manager Packages
 
-                # Cursor colors
-                cursor = "#${c.base04}";
-                cursor_text_color = "#${c.base00}";
-
-                # kitty window border colors
-                active_border_color = "#${c.base09}";
-                inactive_border_color = "#${c.base02}";
-
-                # Tab bar colors
-                active_tab_background = "#${c.base00}";
-                active_tab_foreground = "#${c.base04}";
-                inactive_tab_background = "#${c.base02}";
-                inactive_tab_foreground = "#${c.base00}";
-
-                # The basic 16 colors
-                # black
-                color0 = "#${c.base06}";
-                color8 = "#${c.base02}";
-
-                # red
-                color1 = "#${c.base08}";
-                color9 = "#${c.base09}";
-
-                # green
-                color2 = "#${c.base0B}";
-                color10 = "#${c.base05}";
-
-                # yellow
-                color3 = "#${c.base0A}";
-                color11 = "#${c.base04}";
-
-                # blue
-                color4 = "#${c.base0D}";
-                color12 = "#${c.base03}";
-
-                # magenta
-                color5 = "#${c.base0F}";
-                color13 = "#${c.base0E}";
-
-                # cyan
-                color6 = "#${c.base0C}";
-                color14 = "#${c.base02}";
-
-                # white
-                color7 = "#${c.base01}";
-                color15 = "#${c.base00}";
-            };
-        };
-
-        programs.chromium.enable = true;
-
-        programs.gpg = {
-            enable = true;
-        };
-
-        programs.gh = {
-            enable = true;
-        };
-
-        services.gpg-agent = {
-            enable = true;
-            enableZshIntegration = true;
-            pinentry.package = pkgs.pinentry-curses;
-        };
-
-        # Install Packages
         home.packages = with pkgs; [
             file
             appimage-run
             gcr_4 # For Gnome keyRing
+            hyprpolkitagent
             unzip
             wl-clipboard
             wev
@@ -388,6 +313,7 @@
             protonup-qt
             libreoffice
             penpot-desktop
+            hyprshutdown
 
             # IOS
             libimobiledevice
@@ -397,6 +323,26 @@
             sane-backends
             simple-scan
         ];
+
+# 3.2 Programs
+
+        programs.chromium.enable = true;
+
+        programs.gpg = {
+            enable = true;
+        };
+
+        programs.gh = {
+            enable = true;
+        };
+
+# 3.3 Services
+
+        services.gpg-agent = {
+            enable = true;
+            enableZshIntegration = true;
+            pinentry.package = pkgs.pinentry-curses;
+        };
 
         services.hyprpaper = {
             enable = true;
@@ -417,219 +363,40 @@
                 ];
             };
         };
-  
-        # Swap caps_lock and escape "caps:swapescape"
-        home.keyboard = {
-            layout = "us";
-            variant = "altgr-intl";
-            options = [ "compose:ralt" ]; 
-        };
 
         services.playerctld = {
             enable = true;
         };
 
-        programs.nvf = {
+        services.dunst = {
             enable = true;
-            enableManpages = true;
-            defaultEditor = true;
-
-            settings.vim = {
-                ui.noice = {
-                    enable = true;
-                    setupOpts = {
-                    };
-                };
-                notify.nvim-notify = {
-                    enable = true;
-                };
-                lineNumberMode = "relNumber";
-                options = {
-                    cursorline = true;
-                    colorcolumn = "80";
-                    tabstop = 4;
-                    shiftwidth = 4;
-                    softtabstop = 4;
-                };
-                globals = {
-                    mapleader = " ";
-                    maplocalleader = ",";
-                };
-
-                extraPlugins = {
-                    vim-tmux-navigator = {
-                        package = pkgs.vimPlugins.vim-tmux-navigator;
-
-                        # plugin-local setup
-                        setup = ''
-                            vim.g.tmux_navigator_no_mappings = 1
-                        '';
-                    };
-                    #vim-tpipeline = {
-                    #    package = pkgs.vimPlugins.vim-tpipeline;
-
-                    #        setup = ''
-                    #        vim.g.tpipeline_autoembed = 0
-                    #        '';
-                    #        #vim.g.tpipeline_clearstl = 1
-                    #};
-                };
-
-                luaConfigRC = {
-                    tmuxNavigatorKeymaps = ''
-                        local map = vim.keymap.set
-
-                        map('n', '<C-h>', '<cmd>TmuxNavigateLeft<CR>')
-                        map('n', '<C-j>', '<cmd>TmuxNavigateDown<CR>')
-                        map('n', '<C-k>', '<cmd>TmuxNavigateUp<CR>')
-                        map('n', '<C-l>', '<cmd>TmuxNavigateRight<CR>')
-                    '';
-                };
-
-                statusline.lualine.enable = true;
-                treesitter.enable = true;
-                lsp.enable = true;
-                languages = {
-                    enableTreesitter = true;
-                    clang.enable = true;
-                    cmake.enable = true;
-                    nix.enable = true;
-                    css.enable = true;
-                    html.enable = true;
-                };
-                theme = {
-                    enable = true;
-                    name = "base16";
-                    transparent = true;
-
-                    base16-colors = {
-                        base00 = c.base00;
-                        #base00 = "#282828";
-                        base01 = "#${c.base01}";
-                        base02 = "#${c.base02}";
-                        base03 = "#${c.base03}";
-                        base04 = "#${c.base04}";
-                        base05 = "#${c.base05}";
-                        base06 = "#${c.base06}";
-                        base07 = "#${c.base07}";
-                        base08 = "#${c.base08}";
-                        base09 = "#${c.base09}";
-                        base0A = "#${c.base0A}";
-                        base0B = "#${c.base0B}";
-                        base0C = "#${c.base0C}";
-                        base0D = "#${c.base0D}";
-                        base0E = "#${c.base0E}";
-                        base0F = "#${c.base0F}";
-                    };
-                };
-                tabline.nvimBufferline = {
-                    enable = false;
-                };
-                keymaps = [
-                    {
-                        mode = "n";
-                        key = "<Tab>";
-                        action = ">>";
-                        desc = "Indent right";
-                    }
-                    {
-                        mode = "n";
-                        key = "<S-Tab>";
-                        action = "<<";
-                        desc = "Indent left";
-                    }
-                    {
-                        mode = "v";
-                        key = "<Tab>";
-                        action = ">gv";
-                        desc = "Indent right";
-                    }
-                    {
-                        mode = "v";
-                        key = "<S-Tab>";
-                        action = "<gv";
-                        desc = "Indent left";
-                    }
-                    {
-                        mode = "n";
-                        key = "<C-h>";
-                        action = "<C-w>h";
-                    }
-                    {
-                        mode = "n";
-                        key = "<C-l>";
-                        action = "<C-w>l";
-                    }
-                    {
-                        mode = "n";
-                        key = "<C-j>";
-                        action = "<C-w>j";
-                    }
-                    {
-                        mode = "n";
-                        key = "<C-k>";
-                        action = "<C-w>k";
-                    }
-                    {
-                        mode = "v";
-                        key = "<leader>/";
-                        action = "gc";
-                    }
-                    {
-                        mode = "n";
-                        key = "gd";
-                        lua = true;
-                        action = ''
-                        function()
-                        vim.lsp.buf.definition()
-                        end
-                        '';
-                        desc = "Go to definition";
-                    }
-                    {
-                        mode = "n";
-                        key = "<leader>]";
-                        lua = true;
-                        action = ''
-                            function()
-                            vim.cmd("normal! \\<C-i>")
-                            end
-                        '';
-                        desc = "Jump forward";
-                    }
-                    {
-                        mode = "n";
-                        key = "<leader>[";
-                        action = "<C-o>";
-                        desc = "Jump back";
-                    }
-                    {
-                        mode = "n";
-                        key = "<leader>n";
-                        action = "<cmd>tabnext<CR>";
-                        desc = "Go to next tab";
-                    }
-                    {
-                        mode = "n";
-                        key = "<leader>p";
-                        action = "<cmd>tabprevious<CR>";
-                        desc = "Go to previous tab";
-                    }
-                    {
-                        mode = "n";
-                        key = "<leader>m";
-                        action = "<cmd>tab split<CR>";
-                        desc = "Open the current window in a new tab (maximize)";
-                    }
-                    {
-                        mode = "n";
-                        key = "<leader>M";
-                        action = "<cmd>tab close<CR>";
-                        desc = "Close current tab";
-                    }
-                ];
-            };
         };
+
+# 3.4 Misc
+
+        # System colorscheme
+        colorScheme = inputs.nix-colors.colorSchemes.windows-95;
+  
+        # Swap caps_lock and escape "caps:swapescape"
+        home.keyboard = {
+            layout = "us";
+            variant = "altgr-intl";
+            # options = [ "compose:ralt" ]; 
+        };
+
+
+        # Mouse cursor
+        home.pointerCursor = {
+            enable = true;
+            gtk.enable = true;
+            x11.enable = true;
+            hyprcursor.enable = true;
+
+            package = pkgs.banana-cursor;
+            name = "Banana";
+            size = 24;
+        };
+
 
         # Nicely reload system units when changing configs
         systemd.user.startServices = "sd-switch";

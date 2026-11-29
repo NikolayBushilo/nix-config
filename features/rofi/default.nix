@@ -9,10 +9,12 @@ in
     # Home-manager entrypoint
     home-manager.users.${user}.programs.rofi = {
         enable = true;
-        modes = [
-          "drun"
-        ];
-        location = "center";
+        settings = {
+            modes = [
+              "drun"
+            ];
+            location = 0;
+        };
     };
 
 }

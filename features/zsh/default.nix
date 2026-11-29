@@ -12,6 +12,7 @@ in
     # Home-manager entrypoint
     home-manager.users.${user}.programs.zsh = {
         enable = true;
+        # dotDir = "${config.home.homeDirectory}/zsh";
         enableCompletion = true;
         syntaxHighlighting.enable = true;
         autosuggestion.enable = true;

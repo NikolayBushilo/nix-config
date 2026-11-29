@@ -12,6 +12,7 @@ in {
         shell = pkgs.zsh;
         #extraGroups = ifTheyExist [
         extraGroups = [
+            "dialout"
             "audio"
             "docker"
             "git"
@@ -54,8 +55,9 @@ in {
             enable = true;
 
             userDirs = {
-              enable = true;
-              createDirectories = true;
+                enable = true;
+                createDirectories = true;
+                setSessionVariables = true;
             };
 
             mimeApps = {

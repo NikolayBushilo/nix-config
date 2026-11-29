@@ -16,13 +16,14 @@ in
         xwayland.enable = true;
         systemd.enable = true;
         configType = "lua";
-        # package = null;
+        package = null;
         portalPackage = null;
 
         extraLuaFiles = {
             settings = ./settings.lua;
             bindings = ./bindings.lua;
-            # rules = ./rules.lua;
+            autostart = ./autostart.lua;
+            rules = ./rules.lua;
             # hyprbars = ./hyprbars.lua;
         };
     };

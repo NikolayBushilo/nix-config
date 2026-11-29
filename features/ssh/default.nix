@@ -12,34 +12,69 @@ in
         matchBlocks = {
 
             vm-edge = {
-                hostname = "10.1.0.71";
+                hostname = "vm-edge.home.arpa";
                 user = "niko";
                 port = 22;
                 identityFile = "~/.ssh/id_ed25519_personal";
             };
 
             vm-core = {
-                hostname = "10.1.0.72";
+                hostname = "vm-core.home.arpa";
                 user = "niko";
                 port = 22;
                 identityFile = "~/.ssh/id_ed25519_personal";
             };
 
             vm-private = {
-                hostname = "10.1.0.73";
+                hostname = "vm-private.home.arpa";
                 user = "niko";
                 port = 22;
                 identityFile = "~/.ssh/id_ed25519_personal";
             };
 
             vm-public = {
-                hostname = "10.1.0.74";
+                hostname = "vm-public.home.arpa";
                 user = "niko";
                 port = 22;
                 identityFile = "~/.ssh/id_ed25519_personal";
             };
 
             vm-storage = {
+                hostname = "vm-storage.home.arpa";
+                user = "niko";
+                port = 22;
+                identityFile = "~/.ssh/id_ed25519_personal";
+            };
+
+            vm-edge-ip = {
+                hostname = "10.1.0.71";
+                user = "niko";
+                port = 22;
+                identityFile = "~/.ssh/id_ed25519_personal";
+            };
+
+            vm-core-ip = {
+                hostname = "10.1.0.72";
+                user = "niko";
+                port = 22;
+                identityFile = "~/.ssh/id_ed25519_personal";
+            };
+
+            vm-private-ip = {
+                hostname = "10.1.0.73";
+                user = "niko";
+                port = 22;
+                identityFile = "~/.ssh/id_ed25519_personal";
+            };
+
+            vm-public-ip = {
+                hostname = "10.1.0.74";
+                user = "niko";
+                port = 22;
+                identityFile = "~/.ssh/id_ed25519_personal";
+            };
+
+            vm-storage-ip = {
                 hostname = "10.1.0.75";
                 user = "niko";
                 port = 22;

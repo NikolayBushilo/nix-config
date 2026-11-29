@@ -54,6 +54,9 @@ in {
         # Enable home-manager as a NixOS module
         #inputs.home-manager.nixosModules.home-manager
 
+        # Deploy-rs user
+        ../../users/deploy
+
         # Sops-nix for secret decription
         inputs.sops-nix.nixosModules.sops
 

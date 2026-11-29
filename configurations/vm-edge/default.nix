@@ -55,6 +55,9 @@ in {
         # Enable home-manager as a NixOS module
         #inputs.home-manager.nixosModules.home-manager
 
+        # Import deploy-rs user
+        ../../users/deploy
+
         # Sops-nix for secret decription
         inputs.sops-nix.nixosModules.sops
 
@@ -77,32 +80,33 @@ in {
         #../../features/minecraft
     ];
 
-  nixpkgs = {
-    overlays = [
-      # Add overlays your own flake exports (from overlays and pkgs dir):
-      outputs.overlays.additions
-      outputs.overlays.modifications
-      outputs.overlays.unstable-packages
+    nixpkgs = {
+        overlays = [
+            # Add overlays your own flake exports (from overlays and pkgs dir):
+            outputs.overlays.additions
+            outputs.overlays.modifications
+            outputs.overlays.unstable-packages
 
-      # You can also add overlays exported from other flakes:
-      # neovim-nightly-overlay.overlays.default
-    ];
-    config = {
-      allowUnfree = true;
+            # You can also add overlays exported from other flakes:
+            # neovim-nightly-overlay.overlays.default
+        ];
+
+        config = {
+            allowUnfree = true;
+        };
     };
-  };
 
-  nix = let
+    nix = let
     flakeInputs = lib.filterAttrs (_: lib.isType "flake") inputs;
-  in {
+    in {
     settings = {
-      # Enable flakes and new 'nix' command
-      experimental-features = "nix-command flakes";
-      trusted-users = [ "root" "niko" ];
+        # Enable flakes and new 'nix' command
+        experimental-features = [ "nix-command" "flakes" ];
+        trusted-users = [ "root" "niko" ];
     };
 
     channel.enable = false;
-  };
+    };
 
 #----------------------------------------------------------------
 # 2. Virtual Machine Configuration
