@@ -54,7 +54,7 @@ in {
         #inputs.home-manager.nixosModules.home-manager
 
         # Deploy-rs user
-        # ../../users/deploy
+        ../../users/deploy
 
         # Sops-nix for secret decription
         inputs.sops-nix.nixosModules.sops

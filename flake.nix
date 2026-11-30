@@ -242,15 +242,15 @@
                     self.nixosConfigurations.vm-edge;
                 };
             };
-            # vm-core = {
-            #     hostname = "vm-core.home.arpa";
-            #     profiles.system = {
-            #         user = "root";
-            #         sshUser = "deploy";
-            #         path = deploy-rs.lib.x86_64-linux.activate.nixos
-            #         self.nixosConfigurations.vm-core;
-            #     };
-            # };
+            vm-core = {
+                hostname = "vm-core.home.arpa";
+                profiles.system = {
+                    user = "root";
+                    sshUser = "deploy";
+                    path = deploy-rs.lib.x86_64-linux.activate.nixos
+                    self.nixosConfigurations.vm-core;
+                };
+            };
             vm-private = {
                 hostname = "vm-private.home.arpa";
                 profiles.system = {
