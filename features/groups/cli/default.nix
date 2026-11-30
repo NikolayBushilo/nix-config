@@ -10,7 +10,7 @@
         ../../git
         #../../github
         ../../lf
-        ../../nvf
+        # ../../nvf
         ../../ripgrep
         ../../ssh
         ../../tmux

@@ -76,6 +76,7 @@
         ../../features/rofi
         ../../features/steam
         ../../features/cyber-tools
+        ../../features/nvf
 
     ];
 
@@ -341,6 +342,8 @@
         services.gpg-agent = {
             enable = true;
             enableZshIntegration = true;
+            enableExtraSocket = true;
+            enableSshSupport = true;
             pinentry.package = pkgs.pinentry-curses;
         };
 

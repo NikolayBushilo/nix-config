@@ -100,7 +100,7 @@ in {
         settings = {
             # Enable flakes and new 'nix' command
             experimental-features = [ "nix-command" "flakes" ];
-            trusted-users = [ "root" "niko" ];
+            trusted-users = [ "root" "niko" "deploy" ];
         };
 
         channel.enable = false;
